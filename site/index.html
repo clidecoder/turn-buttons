@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn Buttons · Deluxified</title>
+<meta name="description" content="Glowing whose-turn-is-it buttons for board game night. Open source: build your own set for about $36.">
+<meta property="og:title" content="Turn Buttons">
+<meta property="og:description" content="Glowing whose-turn-is-it buttons for board game night. Open source.">
+<meta property="og:image" content="mockup.png">
+<style>
+  :root { --bg:#15110e; --card:#211b16; --ink:#f3ece4; --dim:#b9ab9c; --line:#3a3028; --blue:#4d8dff; --red:#ff5b4d; --green:#3fd46a; --yellow:#ffc21a; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif }
+  main { max-width:760px; margin:0 auto; padding:0 18px 60px }
+  header { padding:28px 0 8px; text-align:center }
+  .brand { letter-spacing:.25em; font-size:12px; color:var(--dim); text-transform:uppercase }
+  h1 { font-size:40px; margin:6px 0 4px; line-height:1.1 }
+  .dots { display:flex; gap:10px; justify-content:center; margin:10px 0 2px }
+  .dots i { width:14px; height:14px; border-radius:50%; display:block; opacity:.35 }
+  .dots i:nth-child(1){background:var(--red)} .dots i:nth-child(2){background:var(--blue);opacity:1;box-shadow:0 0 14px var(--blue)}
+  .dots i:nth-child(3){background:var(--green)} .dots i:nth-child(4){background:var(--yellow)}
+  .lede { color:var(--dim); text-align:center; margin:6px auto 18px; max-width:560px }
+  img { max-width:100%; display:block; border-radius:14px }
+  .hero { margin:8px 0 6px }
+  .cap { color:var(--dim); font-size:14px; text-align:center; margin:6px 0 0 }
+  h2 { font-size:24px; margin:40px 0 10px; padding-top:8px; border-top:1px solid var(--line) }
+  .steps { list-style:none; padding:0; margin:0; display:grid; gap:10px }
+  .steps li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px }
+  .steps b { display:block; font-size:16px }
+  .steps span { color:var(--dim); font-size:15px }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; background:#3a2a10; color:#ffd27a; margin-left:6px; vertical-align:middle }
+  table { width:100%; border-collapse:collapse; font-size:15px }
+  td, th { padding:9px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
+  th { color:var(--dim); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.05em }
+  td.r { text-align:right; white-space:nowrap }
+  a { color:#8fb6ff }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+  .grid img { background:#e8ecf2 }
+  .files a { display:flex; justify-content:space-between; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0; text-decoration:none; color:var(--ink) }
+  .files a small { color:var(--dim) }
+  .note { background:var(--card); border-left:3px solid var(--yellow); padding:10px 14px; border-radius:8px; color:var(--dim); font-size:15px }
+  footer { margin-top:44px; color:var(--dim); font-size:14px; text-align:center }
+  @media (max-width:520px){ h1{font-size:32px} .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Deluxified</div>
+    <h1>Turn Buttons</h1>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+  </header>
+  <p class="lede">Glowing "whose turn is it?" buttons for board game night. Your button lights up when it's your turn. Press it and the turn passes on.</p>
+  <img class="hero" src="mockup.png" alt="Four turn buttons on a game table; the blue one is lit">
+  <p class="cap">It's blue's turn.</p>
+
+  <h2>How to use them</h2>
+  <ul class="steps">
+    <li><b>1. Switch them on</b><span>The switch is under the battery cover window on the bottom.</span></li>
+    <li><b>2. Tap them in seating order</b><span>Go around the table once. Each button takes the next color.</span></li>
+    <li><b>3. Pick your color</b><span>Tap your own button to cycle colors until it matches your pieces. It locks in after about 3 seconds.</span></li>
+    <li><b>4. Pick a first player</b><span>Everyone holds their button down. The light spins around the table and lands on someone.</span></li>
+    <li><b>5. Play</b><span>When your dome glows, it's your turn. Press it when you're done.</span></li>
+    <li><b>Oops?</b><span>Hold your button to undo and give the turn back.</span></li>
+    <li><b>Passing?</b><span>Double-tap to sit out the rest of the round.</span></li>
+    <li><b>Turn timer</b><span class="badge">optional</span><span> The ring drains like a clock and blinks when time's up.</span></li>
+    <li><b>Game over</b><span>Every button does a rainbow. The seating order and colors are saved for next time.</span></li>
+  </ul>
+
+  <h2>Build your own <span class="badge">open source</span></h2>
+  <p>Everything is free to use and change: the case, the parts list and the firmware. A set of four costs about <b>$36</b> in parts, plus AAA batteries and some PETG filament.</p>
+  <p class="note">Prototype: the case and parts list are set. The firmware is in progress, so check back or watch the repo.</p>
+
+  <table>
+    <tr><th>Part (for 4 buttons)</th><th class="r">About</th></tr>
+    <tr><td>ESP32-C3 Super Mini, 5-pack<br><small style="color:var(--dim)">The brain. Its BOOT button is the button you press.</small></td><td class="r">$19</td></tr>
+    <tr><td>WS2812B LED strip, 1 m, 60 LEDs<br><small style="color:var(--dim)">8 LEDs per button. One meter covers 7 buttons.</small></td><td class="r">$9</td></tr>
+    <tr><td>3×AAA battery holders with switch, 10-pack</td><td class="r">$8</td></tr>
+    <tr><td>12 AAA batteries, black and white PETG</td><td class="r">on hand</td></tr>
+    <tr><td><b>Total</b></td><td class="r"><b>$36</b></td></tr>
+  </table>
+
+  <h2>The case</h2>
+  <p>80 mm across and about 45 mm tall, in four printed parts: a black base for the batteries, a white light ring with a deck for the board and a post for the LEDs, a white dome you press, and a black battery cover with a white QR code and set number.</p>
+  <div class="grid">
+    <img src="case-iso.png" alt="Assembled case">
+    <img src="case-section.png" alt="Cutaway of the case">
+  </div>
+  <p class="cap">Assembled, and cut in half: batteries in the base, board and LEDs on the deck, dome on top.</p>
+  <img src="cover-bottom-upright.png" alt="Battery cover with QR code and set number" style="max-width:360px;margin:14px auto 0;background:#e8ecf2">
+
+  <h2>Files</h2>
+  <div class="files">
+    <a href="files/base-black.stl" download>Base <small>black · STL</small></a>
+    <a href="files/lightring-white.stl" download>Light ring <small>white · STL · print upside down</small></a>
+    <a href="files/dome-white.stl" download>Dome <small>white · STL</small></a>
+    <a href="files/battery-cover-2color.3mf" download>Battery cover <small>black + white · 3MF</small></a>
+    <a href="files/turn-button.step" download>All parts <small>STEP</small></a>
+    <a href="https://github.com/clidecoder/turn-buttons">Source, firmware and design <small>GitHub</small></a>
+  </div>
+
+  <footer>Turn Buttons by <a href="https://deluxified.com">Deluxified</a> · MIT license · made for game night</footer>
+</main>
+</body>
+</html>
